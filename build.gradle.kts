@@ -35,7 +35,7 @@ configurations.compileClasspath {
     attributes.attribute(TargetJvmVersion.TARGET_JVM_VERSION_ATTRIBUTE, 25)
 }
 
-version = "7.0.0"
+version = "7.0.1-SNAPSHOT"
 
 repositories {
     mavenCentral()
