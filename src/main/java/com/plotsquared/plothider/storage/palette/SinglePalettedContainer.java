@@ -23,7 +23,7 @@ import java.util.List;
 /**
  * Single-valued palette container implementation.
  *
- * @since TODO
+ * @since 6.0.1
  */
 public class SinglePalettedContainer extends PalettedContainer {
 

@@ -35,7 +35,7 @@ configurations.compileClasspath {
     attributes.attribute(TargetJvmVersion.TARGET_JVM_VERSION_ATTRIBUTE, 25)
 }
 
-version = "7.0.0-SNAPSHOT"
+version = "7.0.0"
 
 repositories {
     mavenCentral()
@@ -99,7 +99,7 @@ tasks.named("build").configure {
     dependsOn("shadowJar")
 }
 
-val supportedVersions = listOf("1.21.11", "26.1.2", "26.2", "26.3")
+val supportedVersions = listOf("1.21.11", "26.1.2", "26.2", "26.3", "26.4", "26.4.1")
 
 modrinth {
     token.set(System.getenv("MODRINTH_TOKEN"))

@@ -25,7 +25,7 @@ import java.util.Objects;
  * Modern and padded palette container implementation.
  * Used by Minecraft 1.16+.
  *
- * @since TODO
+ * @since 6.0.1
  */
 public class PaddedPalettedContainer extends PalettedContainer {
 

@@ -8,6 +8,10 @@ PlotHider is an official PlotSquared addon that hides plots from other players. 
 
 ![A hidden plot, seen by another player](https://i.imgur.com/yP6Now7.png)
 
+## Downloads
+
+Releases are available on [Modrinth](https://modrinth.com/plugin/plothider).
+
 ## Requirements
 
 - A Paper or Spigot server on 1.21.11 or newer
@@ -33,10 +37,6 @@ Stand on your plot and run `/plot flag set hide true`. Use `/plot flag remove hi
 If you have any questions or need help with something, please join our Discord server:
 
 [![Join us on Discord](https://discordapp.com/api/guilds/268444645527126017/widget.png?style=banner2)](https://discord.gg/intellectualsites)
-
-## Downloads
-
-Releases are available on [Modrinth](https://modrinth.com/plugin/plothider).
 
 ## Contributing
 

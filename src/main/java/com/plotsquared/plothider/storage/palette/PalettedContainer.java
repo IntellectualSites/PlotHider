@@ -29,7 +29,7 @@ import java.util.Objects;
  * Abstract class for the implementation of a palette container storage.
  * This format is used by Minecraft to store various elements such as blocks and biome in chunk sections.
  *
- * @since TODO
+ * @since 6.0.1
  */
 public abstract class PalettedContainer {
 
