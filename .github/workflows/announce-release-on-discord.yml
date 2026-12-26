@@ -33,7 +33,7 @@ jobs:
         uses: Ilshidur/action-discord@0.4.0
         with:
           args: |
-            "<@&525015541815967744> <@&679322738552471574>"
+            "<@&673138796690276352>"
             ""
             "<:plothider:730750385177886820> **PlotHider ${{ github.event.release.tag_name }} has been released!**"
             ""
