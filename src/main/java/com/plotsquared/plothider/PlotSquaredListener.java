@@ -23,8 +23,10 @@ import com.plotsquared.core.PlotAPI;
 import com.plotsquared.core.events.*;
 import com.plotsquared.core.location.Location;
 import com.plotsquared.core.plot.Plot;
+import com.plotsquared.core.plot.world.SinglePlotArea;
 import com.plotsquared.core.util.task.TaskManager;
 import com.plotsquared.core.util.task.TaskTime;
+import org.bukkit.Chunk;
 import org.bukkit.World;
 import org.bukkit.event.Listener;
 
@@ -73,6 +75,11 @@ public class PlotSquaredListener implements Listener {
     public void onPlotFlagAddEvent(PlotFlagAddEvent event) {
         Plot plot = event.getPlot();
         if (event.getFlag() instanceof HideFlag) {
+            // Single plots are entire worlds, there is nothing around them to hide the plot from.
+            if (plot.getArea() instanceof SinglePlotArea) {
+                event.setEventResult(Result.DENY);
+                return;
+            }
             // Waits a bit because the flag is added after the event call.
             TaskManager.runTaskLater(() -> {
                 refreshPlot(plot);
@@ -120,8 +127,12 @@ public class PlotSquaredListener implements Listener {
         int toChunkX = regionTopCornerX >> 4;
         int toChunkZ = regionTopCornerZ >> 4;
 
-        for (int x = fromChunkX; x <= toChunkX; x++) {
-            for (int z = fromChunkZ; z <= toChunkZ; z++) {
+        // Only loaded chunks can be visible to players. Single plots are entire worlds, so checking every chunk of the plot would
+        // freeze the server.
+        for (Chunk chunk : world.getLoadedChunks()) {
+            int x = chunk.getX();
+            int z = chunk.getZ();
+            if (x >= fromChunkX && x <= toChunkX && z >= fromChunkZ && z <= toChunkZ) {
                 // Triggers a MapChunk packet, later handled by PlotHider's packet listener.
                 world.refreshChunk(x, z);
             }
