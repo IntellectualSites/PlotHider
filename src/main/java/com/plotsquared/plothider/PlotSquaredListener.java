@@ -25,6 +25,7 @@ import com.plotsquared.core.location.Location;
 import com.plotsquared.core.plot.Plot;
 import com.plotsquared.core.util.task.TaskManager;
 import com.plotsquared.core.util.task.TaskTime;
+import org.bukkit.Chunk;
 import org.bukkit.World;
 import org.bukkit.event.Listener;
 
@@ -120,8 +121,12 @@ public class PlotSquaredListener implements Listener {
         int toChunkX = regionTopCornerX >> 4;
         int toChunkZ = regionTopCornerZ >> 4;
 
-        for (int x = fromChunkX; x <= toChunkX; x++) {
-            for (int z = fromChunkZ; z <= toChunkZ; z++) {
+        // Only loaded chunks can be visible to players. Single plots are entire worlds, so checking every chunk of the plot would
+        // freeze the server.
+        for (Chunk chunk : world.getLoadedChunks()) {
+            int x = chunk.getX();
+            int z = chunk.getZ();
+            if (x >= fromChunkX && x <= toChunkX && z >= fromChunkZ && z <= toChunkZ) {
                 // Triggers a MapChunk packet, later handled by PlotHider's packet listener.
                 world.refreshChunk(x, z);
             }
