@@ -23,6 +23,7 @@ import com.plotsquared.core.PlotAPI;
 import com.plotsquared.core.events.*;
 import com.plotsquared.core.location.Location;
 import com.plotsquared.core.plot.Plot;
+import com.plotsquared.core.plot.world.SinglePlotArea;
 import com.plotsquared.core.util.task.TaskManager;
 import com.plotsquared.core.util.task.TaskTime;
 import org.bukkit.Chunk;
@@ -74,6 +75,11 @@ public class PlotSquaredListener implements Listener {
     public void onPlotFlagAddEvent(PlotFlagAddEvent event) {
         Plot plot = event.getPlot();
         if (event.getFlag() instanceof HideFlag) {
+            // Single plots are entire worlds, there is nothing around them to hide the plot from.
+            if (plot.getArea() instanceof SinglePlotArea) {
+                event.setEventResult(Result.DENY);
+                return;
+            }
             // Waits a bit because the flag is added after the event call.
             TaskManager.runTaskLater(() -> {
                 refreshPlot(plot);
